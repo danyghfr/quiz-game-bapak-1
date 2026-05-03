@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz App</title>
+
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<!-- IDENTITAS -->
+<div id="identity" class="screen active">
+  <div class="identity-box">
+    <h2>Isi Identitas</h2>
+
+    <input id="nama" placeholder="Nama">
+    <input id="absen" placeholder="Absen">
+
+    <button id="startBtn">Mulai</button>
+  </div>
+</div>
+
+
+<!-- PROFILE -->
+<div id="profileModal" class="modal">
+  <div class="modal-content">
+    <p id="profileNama"></p>
+    <p id="profileAbsen"></p>
+
+    <button onclick="logout()">Logout</button>
+    <button onclick="closeProfile()">Tutup</button>
+  </div>
+</div>
+
+<!-- CONFIRM -->
+<div id="confirmModal" class="modal">
+  <div class="modal-content">
+    <p>Keluar quiz? Progress akan hilang.</p>
+    <button onclick="confirmExit()">Ya</button>
+    <button onclick="closeConfirm()">Tidak</button>
+  </div>
+</div>
+
+<!-- TOPBAR (UPDATED) -->
+<div class="topbar">
+  <button id="backBtn" class="hidden">←</button>
+
+  <div class="topbar-right">
+    <span id="topName"></span>
+    <button id="profileBtn">👤</button>
+  </div>
+</div>
+
+<!-- SCREEN -->
+<div id="kelas" class="screen"></div>
+<div id="mapel" class="screen"></div>
+<div id="info" class="screen"></div>
+<div id="quiz" class="screen"></div>
+<div id="result" class="screen"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
