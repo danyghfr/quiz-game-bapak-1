@@ -13,9 +13,52 @@ let questions = [];
 let index = 0;
 let score = 0;
 let answered = false;
+let audioReady = false;
+
+const sound = {
+  click: new Audio("assets/click.mp3"),
+  correct: new Audio("assets/correct.mp3"),
+  wrong: new Audio("assets/wrong.mp3")
+};
+
+function playClick(){
+  const s = sound.click;
+  s.pause();
+  s.currentTime = 0;
+
+  requestAnimationFrame(() => {
+    s.play().catch(()=>{});
+  });
+}
+
+function playLeaderboardSound(){
+  const s = new Audio("assets/leaderboard.mp3");
+  s.volume = 1;
+  s.play().catch(()=>{});
+  }
+
+function playCorrect() {
+  if (!audioReady) return;
+
+  const s = sound.correct;
+  s.pause();
+  s.currentTime = 0;
+  s.play().catch(()=>{});
+}
+
+function playWrong() {
+  if (!audioReady) return;
+
+  const s = sound.wrong;
+  s.pause();
+  s.currentTime = 0;
+  s.play().catch(()=>{});
+}
+
 
 /* ================= SAVE / LOAD ================= */
 function saveProgress(){
+  
   localStorage.setItem("quiz_progress", JSON.stringify({
     currentScreen,
     currentKelas,
@@ -27,6 +70,7 @@ function saveProgress(){
 }
 
 function loadProgress(){
+  playClick();
   const data = localStorage.getItem("quiz_progress");
   if(!data) return false;
 
@@ -44,6 +88,7 @@ function loadProgress(){
 
 /* ================= SCREEN CONTROL ================= */
 function show(screen){
+  
   document.querySelectorAll(".screen").forEach(s=>{
     s.classList.remove("active");
   });
@@ -66,6 +111,7 @@ function show(screen){
 
 /* ================= TOP NAME ================= */
 function updateTopName(){
+  
   const nama = localStorage.getItem("nama");
   if(!nama) return;
 
@@ -75,31 +121,63 @@ function updateTopName(){
 
 /* ================= BACK BUTTON ================= */
 function updateBackButton(){
+  playClick();
   const back = document.getElementById("backBtn");
 
   back.onclick = null;
 
-  if(currentScreen === "kelas") back.classList.add("hidden");
-  else back.classList.remove("hidden");
+  if(currentScreen === "kelas") {
+    back.classList.add("hidden");
+    return;
+  }
 
-  if(currentScreen === "mapel") back.onclick = ()=>show("kelas");
-  if(currentScreen === "info") back.onclick = ()=>show("mapel");
-  if(currentScreen === "quiz") back.onclick = openConfirm;
-  if(currentScreen === "result") back.onclick = ()=>show("mapel");
+  back.classList.remove("hidden");
+
+  if(currentScreen === "mapel") {
+    back.onclick = ()=>{
+      
+      show("kelas");
+    };
+  }
+
+  if(currentScreen === "info") {
+    back.onclick = ()=>{
+      
+      show("mapel");
+    };
+  }
+
+  if(currentScreen === "quiz") {
+    back.onclick = ()=>{
+      
+      openConfirm();
+    };
+  }
+
+  if(currentScreen === "result") {
+    back.onclick = ()=>{
+     
+      show("mapel");
+    };
+  }
 }
+
 
 /* ================= CONFIRM ================= */
 function openConfirm(){
+  
   document.getElementById("confirmModal").classList.add("active");
   document.body.classList.add("modal-open");
 }
 
 window.closeConfirm = ()=>{
+  playClick();
   document.getElementById("confirmModal").classList.remove("active");
   document.body.classList.remove("modal-open");
 };
 
 window.confirmExit = ()=>{
+  playClick();
   localStorage.removeItem("quiz_progress");
 
   index = 0;
@@ -112,6 +190,7 @@ window.confirmExit = ()=>{
 
 /* ================= PROFILE ================= */
 document.getElementById("profileBtn").onclick = ()=>{
+  playClick();
   document.getElementById("profileModal").classList.add("active");
 
   document.getElementById("profileNama").innerText = localStorage.getItem("nama");
@@ -119,16 +198,21 @@ document.getElementById("profileBtn").onclick = ()=>{
 };
 
 window.closeProfile = ()=>{
+  playClick();
   document.getElementById("profileModal").classList.remove("active");
 };
 
 window.logout = ()=>{
+  playClick();
   localStorage.clear();
   location.reload();
 };
 
 /* ================= START ================= */
-document.getElementById("startBtn").onclick = ()=>{
+document.getElementById("startBtn").onclick = () => {
+  playClick();
+ // unlock audio
+
   const nama = document.getElementById("nama").value;
   const absen = document.getElementById("absen").value;
 
@@ -147,12 +231,17 @@ document.getElementById("startBtn").onclick = ()=>{
 function renderKelas(){
   document.getElementById("kelas").innerHTML = `
     <h2>Halo, ${localStorage.getItem("nama")}</h2>
-    <div class="card" onclick="selectKelas(7)">Kelas 7</div>
-    <div class="card" onclick="selectKelas(8)">Kelas 8</div>
+
+    <div class="grid">
+      <div class="card" onclick="selectKelas(7)">Kelas 7</div>
+      <div class="card" onclick="selectKelas(8)">Kelas 8</div>
+    </div>
   `;
 }
 
 window.selectKelas = (k)=>{
+  playClick();
+  
   currentKelas = k;
   renderMapel();
   show("mapel");
@@ -165,26 +254,32 @@ function renderMapel(){
     <div class="grid">
 
       <div class="card" onclick="selectMapel('IPA')">
+        <img src="assets/ipa.png" class="mapel-icon">
         IPA
       </div>
 
       <div class="card" onclick="selectMapel('Matematika')">
+        <img src="assets/math.png" class="mapel-icon">
         Matematika
       </div>
 
       <div class="card" onclick="selectMapel('Bahasa Indonesia')">
+        <img src="assets/indo.png" class="mapel-icon">
         Bahasa Indonesia
       </div>
 
       <div class="card" onclick="selectMapel('Bahasa Inggris')">
+        <img src="assets/english.png" class="mapel-icon">
         Bahasa Inggris
       </div>
 
       <div class="card" onclick="selectMapel('PJOK')">
+        <img src="assets/sport.png" class="mapel-icon">
         PJOK
       </div>
 
       <div class="card" onclick="selectMapel('PPKn')">
+        <img src="assets/pkn.png" class="mapel-icon">
         PPKn
       </div>
 
@@ -193,13 +288,25 @@ function renderMapel(){
 }
 
 window.selectMapel = (m)=>{
+  playClick();
   currentMapel = m;
   renderInfo();
   show("info");
 };
 
 function renderInfo(){
+  const icons = {
+    "IPA": "assets/ipa.png",
+    "Matematika": "assets/math.png",
+    "Bahasa Indonesia": "assets/indo.png",
+    "Bahasa Inggris": "assets/english.png",
+    "PJOK": "assets/sport.png",
+    "PPKn": "assets/pkn.png"
+  };
+
   document.getElementById("info").innerHTML = `
+  <div class="info-box">
+      <img src="${icons[currentMapel]}" class="info-icon">
     <h2>${currentMapel}</h2>
     <button onclick="startQuiz()">Start Quiz</button>
   `;
@@ -207,13 +314,25 @@ function renderInfo(){
 
 /* ================= QUIZ ================= */
 window.startQuiz = async ()=>{
+  playClick();
+  
   const { data } = await supabase
     .from("questions")
     .select("*")
     .eq("kelas", currentKelas)
     .eq("mapel", currentMapel);
 
-  questions = data.sort(()=>Math.random()-0.5);
+  let pg = data.filter(q => q.type === "pg");
+  let essay = data.filter(q => q.type === "essay");
+
+  pg = pg.sort(()=>Math.random()-0.5);
+  essay = essay.sort(()=>Math.random()-0.5);
+
+  pg = pg.slice(0, 10);
+  essay = essay.slice(0, 5);
+
+  questions = [...pg, ...essay];
+
   index = 0;
   score = 0;
 
@@ -237,8 +356,11 @@ function loadQuestion(){
       }
     });
   } else {
-    html += `<textarea id="essay"></textarea>
-             <button onclick="nextEssay()">Next</button>`;
+    html += `<div class="essay-box">
+    <textarea id="essay"></textarea>
+    <button onclick="nextEssay()">Next</button>
+  </div>
+`;
   }
 
   html += `<div id="nextWrap"></div>`;
@@ -253,6 +375,9 @@ function loadQuestion(){
 }
 
 function answer(btn,opt){
+
+  
+
   if(answered) return;
   answered = true;
 
@@ -267,8 +392,10 @@ function answer(btn,opt){
 
   if(opt !== q.answer){
     btn.classList.add("wrong");
+    sound.wrong.play();
   } else {
     score++;
+    sound.correct.play();
   }
 
   const nextBtn = document.createElement("button");
@@ -281,12 +408,14 @@ function answer(btn,opt){
 }
 
 window.nextEssay = ()=>{
+  playClick();
   const val = document.getElementById("essay").value;
   if(!val) return;
   nextStep();
 };
 
 function nextStep(){
+  
   if(index >= questions.length - 1){
     return showResult();
   }
@@ -297,6 +426,8 @@ function nextStep(){
 
 /* ================= RESULT ================= */
 async function showResult(){
+  
+  playLeaderboardSound();
   await supabase.from("submissions").insert([{
     name: localStorage.getItem("nama"),
     absen: localStorage.getItem("absen"),
@@ -337,6 +468,7 @@ async function showResult(){
   show("result");
   document.getElementById("result").innerHTML = html;
 }
+
 
 /* ================= INIT FIX ================= */
 (function init(){
@@ -394,9 +526,12 @@ async function showResult(){
 
 // ================= FIX BACK RESULT =================
 window.goBackToMapel = ()=>{
+  playClick();
   currentScreen = "mapel";
   renderMapel();
   show("mapel");
 };
+
+
 
 });

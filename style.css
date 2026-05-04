@@ -1,13 +1,21 @@
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: 'Quicksand', sans-serif; 
   background: #f4f6fb;
+  background-image: 
+  radial-gradient(circle, #FF6B6B 1px, transparent 0.5px),
+  radial-gradient(circle, #4ECDC4 1px, transparent 0.5px),
+  radial-gradient(circle, #FFE66D 1px, transparent 0.5px),
+  radial-gradient(circle, #6C5CE7 1px, transparent 0.5px);
+  background-size: 80px 80px;
+  background-position: 0 0, 40px 20px, 20px 40px, 60px 60px;
   color: #222;
 }
 
 /* ================= SCREEN ================= */
 .screen {
   display: none;
+
   padding: 16px;
   text-align: center;
 
@@ -22,6 +30,7 @@ body {
   display: block;
   opacity: 1;
   transform: translateY(0);
+  animation: fadeUp 0.4s ease;
 }
 
 /* ================= TOPBAR ================= */
@@ -81,19 +90,24 @@ button {
   margin-top: 10px;
 
   border: none;
-  border-radius: 14px;
+  border-radius: 16px;
 
-  background: #6C63FF;
+  background: linear-gradient(to right, #4f46e5, #8b5cf6);
   color: white;
+
   font-size: 16px;
   font-weight: 600;
 
-  transition: transform 0.12s ease, opacity 0.12s ease;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
 }
 
 button:active {
-  transform: scale(0.96);
-  opacity: 0.85;
+  transform: scale(0.95);
 }
 
 /* ================= CARD ================= */
@@ -101,12 +115,12 @@ button:active {
   background: white;
   padding: 18px;
   margin: 12px 0;
-  border-radius: 16px;
+  border-radius: 24px;
 
   font-size: 16px;
   font-weight: 500;
 
-  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.1);
 
   transition: transform 0.15s ease;
 }
@@ -118,16 +132,125 @@ button:active {
 /* ================= GRID ================= */
 .grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: 12px;
+
+  width: 100%;
+  max-width: 360px;
+
+  margin: 20px auto;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.grid .card {
+  margin: 0; 
+}
+
+/* ================= INFO ================= */
+#info {
+  max-width: 480px;
+  margin: 20px auto;
+  min-height: auto;
+
+  background: white;
+  padding: 20px;
+  border-radius: 24px;
+
+  box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+
+  text-align: center;
+}
+
+#info button {
+  width: auto;
+  padding: 12px 24px;
+}
+
+.info-icon {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
 }
 
 /* ================= QUIZ ================= */
+#quiz {
+  max-width: 480px;
+  margin: 20px auto;
+  min-height: auto;
+
+  background: white;
+  padding: 20px;
+  border-radius: 24px;
+
+  box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+
+  text-align: left;
+}
+
 #quiz h3 {
   font-size: 20px;
   margin-bottom: 16px;
   line-height: 1.4;
 }
+
+/*================= MAPEL =================*/
+#mapel .card {
+  aspect-ratio: 1 / 1;
+
+  display: flex;              
+  flex-direction: column;     
+  justify-content: center;    
+  align-items: center;        
+
+  text-align: center;
+
+  font-size: 18px;
+  font-weight: 800;
+
+  padding: 12px;
+  gap: 6px;
+}
+
+#mapel .card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+}
+
+.mapel-icon {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  margin-bottom: 6px;
+} 
+
+/*================= KELAS =================*/
+#kelas .card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+}
+
+#kelas .card {
+  aspect-ratio: 1 / 1;
+
+  display: flex;              
+  flex-direction: column;     
+  justify-content: center;    
+  align-items: center;        
+
+  text-align: center;
+
+  font-size: 18px;
+  font-weight: 800;
+
+  padding: 12px;
+  gap: 6px;
+}
+
+/*================= MAPEL =================*/
+
+
+
 
 /* option button */
 .opt {
@@ -135,23 +258,28 @@ button:active {
   padding: 14px;
   margin: 8px 0;
 
-  border-radius: 14px;
-  border: 2px solid transparent;
+  border-radius: 16px;
+  border: 2px solid #e5e7eb;
 
-  background: white;
+  background: #f9fafb;
   color: #222;
 
   font-size: 15px;
   font-weight: 500;
 
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: all 0.2s ease;
+}
 
-  transition: all 0.15s ease;
+.opt:hover {
+  background: #eef2ff;
+  border-color: #a5b4fc;
+  transform: scale(1.02);
 }
 
 .opt:active {
   transform: scale(0.97);
 }
+
 
 /* feedback */
 .correct {
@@ -183,7 +311,9 @@ textarea {
 .modal {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.45);
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+
 
   display: flex;
   justify-content: center;
@@ -237,6 +367,17 @@ body.modal-open .screen {
 
 
 /* ================= MOBILE OPTIMIZATION ================= */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (min-width: 600px) {
   .screen {
     max-width: 480px;
@@ -246,6 +387,11 @@ body.modal-open .screen {
 
 /* ================= IDENTITAS SCREEN ================= */
 .identity-box {
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+
   max-width: 360px;
   margin: 80px auto 0;
 
@@ -262,12 +408,41 @@ body.modal-open .screen {
 }
 
 .identity-box input {
-  width: 100%;
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+  
+  width: 90%;
   padding: 14px;
   margin: 8px 0;
 
   border-radius: 12px;
-  border: 1px solid #ddd;
+  border: 2px solid #e5e7eb;
+  transition: 0.2s;
 
   font-size: 14px;
+}
+
+.identity-box input:focus {
+  border-color: #6366f1;
+  outline: none;
+}
+
+/* ================= ESSAY BOX ================= */
+.essay-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* 🔥 ini bikin center */
+  gap: 5px;
+}
+
+.essay-box textarea {
+  width: 100%;
+  max-width: 450px; /* biar ga kepanjangan */
+}
+
+.essay-box button {
+  width: auto;
+  padding: 12px 24px;
 }

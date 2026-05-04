@@ -8,16 +8,22 @@
 <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 <link rel="stylesheet" href="style.css">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+
+
 </head>
 <body>
 
 <!-- IDENTITAS -->
 <div id="identity" class="screen active">
   <div class="identity-box">
-    <h2>Isi Identitas</h2>
+    <h2>Isi Identitas Kamu Dulu, Ya!</h2>
 
     <input id="nama" placeholder="Nama">
-    <input id="absen" placeholder="Absen">
+    <input id="absen" placeholder="Absen (Misal: 09)">
 
     <button id="startBtn">Mulai</button>
   </div>
@@ -58,7 +64,10 @@
 <div id="kelas" class="screen"></div>
 <div id="mapel" class="screen"></div>
 <div id="info" class="screen"></div>
+
+
 <div id="quiz" class="screen"></div>
+
 <div id="result" class="screen"></div>
 
 <script src="app.js"></script>
